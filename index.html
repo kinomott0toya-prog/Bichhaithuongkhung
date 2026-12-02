@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vườn nhân vật</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#EAF3E4; --card:#FFFFFF; --ink:#1F2E25; --muted:#5B6E61; --moss:#2F5D43; --petal:#E9798F; --sun:#F3C13A; --soil:#8B6A4E; --line:#CFE0C6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14201A; --card:#1E2E25; --ink:#EAF3E4; --muted:#A3B8AA; --moss:#7CC49B; --petal:#F08CA0; --sun:#F3C13A; --soil:#6B5039; --line:#2E4638;}
+}
+:root[data-theme="dark"]{--bg:#14201A; --card:#1E2E25; --ink:#EAF3E4; --muted:#A3B8AA; --moss:#7CC49B; --petal:#F08CA0; --sun:#F3C13A; --soil:#6B5039; --line:#2E4638;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{font-size:1.9rem;line-height:1.1}
+.pts{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap}
+.pts b{font-family:'Fredoka',sans-serif;font-size:1.25rem;color:var(--petal)}
+section{margin-bottom:28px}
+h2{font-size:1.3rem;margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plot{aspect-ratio:1;border:0;border-radius:22px;background:var(--soil);color:#fff;font-size:2.6rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;position:relative;overflow:hidden}
+.plot small{font-size:.75rem;font-weight:700;opacity:.9}
+.plot:focus-visible,.card:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.plot.growing .e{animation-name:grow;animation-timing-function:linear;animation-fill-mode:forwards}
+.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 4px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.opt span{font-size:1.8rem}
+.opt small{font-size:.75rem;color:var(--muted)}
+.opt.on{border-color:var(--petal);background:color-mix(in srgb,var(--petal) 14%,var(--card))}
+.plot.ready{background:var(--moss);animation:pulse 1.2s ease-in-out infinite}
+@keyframes grow{from{transform:scale(.4)}to{transform:scale(1)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.chars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 10px 12px;text-align:center;cursor:pointer;font-family:inherit;color:inherit}
+.avatar{width:100%;aspect-ratio:1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:4.2rem;margin-bottom:8px;position:relative}
+.card.locked .avatar span{filter:grayscale(1) brightness(.75)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.card.locked .avatar img{filter:grayscale(.85) brightness(.7)}
+.m .avatar.big{max-width:280px}
+.thumbs{display:flex;gap:8px;justify-content:center;margin:0 0 8px}
+.th{width:52px;height:52px;border-radius:12px;object-fit:cover;border:2px solid var(--line);cursor:pointer}
+.sub2{margin:0;color:var(--muted);font-size:.9rem}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn.s{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.full{text-align:left;margin-top:14px;padding-top:6px;border-top:2px dashed var(--line);font-size:.95rem}
+.full h4{font:600 1.05rem 'Fredoka',sans-serif;color:var(--petal);margin:14px 0 4px}
+.full p{margin:0 0 10px}
+.full ul{margin:0 0 10px;padding-left:20px}
+.lock{position:absolute;right:8px;top:8px;background:var(--card);border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.card h3{font-size:1.1rem}
+.cost{font-size:.85rem;color:var(--muted)}
+dialog{border:0;border-radius:28px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,14,.6)}
+.m{padding:22px 20px 20px;text-align:center}
+.m .avatar{max-width:160px;margin:0 auto 10px}
+.story{text-align:left;margin:12px 0 16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px 16px;font:600 1.05rem 'Fredoka',sans-serif;background:var(--petal);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--muted);margin-top:6px;font-family:'Nunito',sans-serif}
+.hint{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Vườn nhân vật</h1>
+    <div class="pts">🌼 <b id="pts">0</b> điểm</div>
+  </header>
+
+  <section>
+    <h2>Mảnh vườn của bạn</h2>
+    <p class="sub">Chọn loại hoa, chạm vào đất để gieo hạt. Hoa nở xong thì chạm lần nữa để thu điểm.</p>
+    <div class="picker" id="picker"></div>
+    <div class="garden" id="garden"></div>
+  </section>
+
+  <section>
+    <h2>Nhân vật</h2>
+    <p class="sub">Chạm vào nhân vật để đọc câu chuyện và mở khóa liên kết.</p>
+    <div class="chars" id="chars"></div>
+  </section>
+</div>
+
+<dialog id="dlg"><div class="m" id="modal"></div></dialog>
+
+<script src="data.js"></script>
+<script>
+// ===== 3 LOẠI HOA: sec = số giây thu hoạch, pts = điểm nhận được =====
+var TYPES=[
+  {name:'Cúc',emoji:'🌼',sec:30,pts:1,label:'30 giây'},
+  {name:'Hướng dương',emoji:'🌻',sec:60,pts:2,label:'1 phút'},
+  {name:'Hồng',emoji:'🌹',sec:120,pts:4,label:'2 phút'}
+];
+var picked=0;
+function renderPicker(){
+  var el=document.getElementById('picker');el.innerHTML='';
+  TYPES.forEach(function(t,i){
+    var b=document.createElement('button');b.className='opt'+(i===picked?' on':'');
+    b.setAttribute('aria-pressed',i===picked?'true':'false');
+    b.innerHTML='<span>'+t.emoji+'</span><b>'+t.name+'</b><small>'+t.label+'</small><small>+'+t.pts+' điểm</small>';
+    b.onclick=function(){picked=i;renderPicker();};
+    el.appendChild(b);
+  });
+}
+var state={points:0,unlocked:{}};
+
+function load(){try{var s=localStorage.getItem('vnv-state');if(s){var o=JSON.parse(s);state.points=o.points||0;state.unlocked=o.unlocked||{};}}catch(e){}}
+function save(){try{localStorage.setItem('vnv-state',JSON.stringify(state));}catch(e){}}
+
+function $(id){return document.getElementById(id)}
+
+// ===== Vườn =====
+var plots=[];
+function renderGarden(){
+  var g=$('garden');g.innerHTML='';
+  for(var i=0;i<6;i++){(function(i){
+    plots[i]={s:'empty',f:''};
+    var b=document.createElement('button');b.className='plot';b.setAttribute('aria-label','Mảnh đất '+(i+1));
+    b.innerHTML='<span class="e">🟫</span><small>Gieo hạt</small>';
+    b.onclick=function(){
+      var p=plots[i];
+      if(p.s==='empty'){
+        var t=TYPES[picked];p.s='growing';p.f=t.emoji;p.pts=t.pts;
+        var end=Date.now()+t.sec*1000;
+        b.className='plot growing';
+        b.innerHTML='<span class="e" style="animation-duration:'+t.sec+'s">🌱</span><small class="cd">Còn '+t.sec+' giây</small>';
+        var cd=b.querySelector('.cd');
+        var iv=setInterval(function(){
+          var left=Math.ceil((end-Date.now())/1000);
+          if(left>0){cd.textContent='Còn '+left+' giây';return;}
+          clearInterval(iv);p.s='ready';b.className='plot ready';
+          b.innerHTML='<span class="e">'+p.f+'</span><small>Thu +'+p.pts+' điểm</small>';
+        },250);
+      }else if(p.s==='ready'){
+        p.s='empty';state.points+=p.pts;save();updatePts();
+        b.className='plot';b.innerHTML='<span class="e">🟫</span><small>Gieo hạt</small>';
+      }
+    };
+    g.appendChild(b);
+  })(i)}
+}
+function updatePts(){$('pts').textContent=state.points;renderChars();}
+
+// ===== Nhân vật =====
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fullHtml(ch){var out='',inList=false;(ch.full||[ch.story]).forEach(function(l){var li=l.indexOf('• ')===0;if(li&&!inList){out+='<ul>';inList=true;}if(!li&&inList){out+='</ul>';inList=false;}if(li)out+='<li>'+esc(l.slice(2))+'</li>';else if(l.charAt(0)==='#')out+='<h4>'+esc(l.slice(1))+'</h4>';else out+='<p>'+esc(l)+'</p>';});if(inList)out+='</ul>';return out;}
+function pic(ch,id){return ch.imgs?'<img'+(id?' id="'+id+'"':'')+' src="'+ch.imgs[0]+'" alt="'+ch.name+'">':'<span>'+ch.emoji+'</span>';}
+function renderChars(){
+  var c=$('chars');c.innerHTML='';
+  CHARS.forEach(function(ch){
+    var open=!!state.unlocked[ch.id];
+    var b=document.createElement('button');b.className='card'+(open?'':' locked');
+    b.innerHTML='<div class="avatar" style="background:'+ch.color+'">'+pic(ch)+'<div class="lock">'+(open?'🔓 Đã mở':'🔒 '+ch.cost+' điểm')+'</div></div><h3>'+ch.name+'</h3>';
+    b.onclick=function(){openModal(ch)};
+    c.appendChild(b);
+  });
+}
+function openModal(ch){
+  var open=!!state.unlocked[ch.id];
+  var m=$('modal');
+  var gal=ch.imgs?'<div class="avatar big" style="background:'+ch.color+'">'+pic(ch,'mainimg')+'</div><div class="thumbs">'+ch.imgs.map(function(x){return '<img class="th" src="'+x+'" alt="">'}).join('')+'</div>':'<div class="avatar" style="background:'+ch.color+'"><span>'+ch.emoji+'</span></div>';
+  var html=gal+'<h2>'+ch.name+'</h2>'+(ch.sub?'<p class="sub2">'+ch.sub+'</p>':'')+'<p class="story">'+ch.story+'</p>';
+  if(open){
+    html+='<div class="btns"><button class="btn s" id="fs" aria-expanded="false">📖 Full story</button><a class="btn s" href="'+ch.dokichat+'" target="_blank" rel="noopener">💬 Link dokichat</a><a class="btn s" href="'+ch.ggai+'" target="_blank" rel="noopener">✨ Link ggAI</a></div><div class="full" id="full" hidden>'+fullHtml(ch)+'</div>';
+  }else{
+    var enough=state.points>=ch.cost;
+    html+='<button class="btn" id="unl"'+(enough?'':' disabled')+'>Mở khóa bằng '+ch.cost+' điểm</button>';
+    html+='<p class="hint">'+(enough?'Bạn đang có '+state.points+' điểm.':'Bạn mới có '+state.points+' điểm. Trồng thêm '+(ch.cost-state.points)+' bông hoa nữa nhé.')+'</p>';
+  }
+  html+='<button class="btn alt" id="cls">Đóng</button>';
+  m.innerHTML=html;
+  m.querySelectorAll('.th').forEach(function(t){t.onclick=function(){$('mainimg').src=t.src;};});
+  var fs=$('fs');
+  if(fs)fs.onclick=function(){var f=$('full');var hide=!f.hidden;f.hidden=hide;fs.setAttribute('aria-expanded',hide?'false':'true');fs.textContent=hide?'📖 Full story':'📖 Ẩn full story';if(!hide)f.scrollIntoView({behavior:'smooth',block:'nearest'});};
+  var u=$('unl');
+  if(u)u.onclick=function(){
+    if(state.points>=ch.cost){state.points-=ch.cost;state.unlocked[ch.id]=true;save();updatePts();openModal(ch);}
+  };
+  $('cls').onclick=function(){$('dlg').close()};
+  if(!$('dlg').open)$('dlg').showModal();
+}
+$('dlg').addEventListener('click',function(e){if(e.target===this)this.close()});
+
+load();renderPicker();renderGarden();updatePts();
+</script>
+</body>
+</html>
